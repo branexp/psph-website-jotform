@@ -10,7 +10,7 @@ Static marketing website for **Public School Pension Help (PSPH)** — free one-
 
 ```
 index.html              # Landing: hero, how-it-works timeline, booking calendar, FAQs, contact
-schedule.html           # JotForm embed for appointment booking (fallback links below the form)
+schedule.html           # JotForm embed for appointment booking (direct form link for browsers without JavaScript)
 about.html              # About PSPH, including how PSPH is funded
 pension-basics.html     # Plain-language pension education (advisor fact-check before edits ship)
 privacy.html, terms.html # Legal pages with .legal-content section
@@ -31,7 +31,7 @@ tools/build_mirror.py   # Builds the k12*.org campaign-mirror variant (not deplo
 
 ## Campaign Mirrors (k12*.org)
 
-The ~59 `k12*.org` folders on the same hosting account serve a **mirror** of this site: the booking page is the homepage (`/`), the regular homepage is `/home`, `/schedule` 301s to `/`, and every response carries `X-Robots-Tag: noindex,follow` (no canonical, `og:url`, or sitemap). Never edit mirror files by hand: change this repo, then run `python3 tools/build_mirror.py OUTPUT_DIR` and deploy that output to every mirror. Any change to psph.org should be followed by a mirror rebuild and deploy so the two never drift.
+The ~59 `k12*.org` folders on the same hosting account serve a **mirror** of this site: the booking page is the homepage (`/`), the regular homepage is `/home`, `/schedule` 301s to `/`, and every response carries `X-Robots-Tag: noindex,follow` (no canonical, `og:url`, or sitemap). Never edit mirror files by hand: change this repo, then run `python3 tools/build_mirror.py OUTPUT_DIR` and deploy that output to every mirror. During the Batch 1 rollout leave existing campaign mirrors untouched. Only rebuild and deploy them on separate approval.
 
 ## CSS Design Tokens
 
@@ -98,6 +98,6 @@ To add new external resources: update the CSP in `.htaccess`, test in browser co
 Friendly, trustworthy, plain-language tone for public school employees:
 - Facts to keep consistent everywhere: sessions are **free**, **one hour**, **on Zoom only**; clients get a **summary email** afterward; email replies **within 1 business day**; serving **all 50 states**.
 - Funding: PSPH is paid by the firms that employ the pension professionals it matches clients with. Do not claim "no commissions" or "conflict-free".
-- No phone number anywhere (the old 603 number was personal and is retired). Contact is hello@psph.org only.
+- No phone number anywhere (the old 603 number was personal and is retired). Use info@psph.org for public contact. Keep hello@psph.org for legacy correspondence.
 - Never publish: product or investment recommendations, promised outcomes, "fiduciary" claims, advisor/founder names or photos, or testimonials (removed 2026-11 pending compliance wording).
 - CTAs: "Book a Free Session", "Learn Pension Basics"
