@@ -31,7 +31,7 @@ tools/build_mirror.py   # Builds the k12*.org campaign-mirror variant (not deplo
 
 ## Campaign Mirrors (k12*.org)
 
-The ~59 `k12*.org` folders on the same hosting account serve a **mirror** of this site: the booking page is the homepage (`/`), the regular homepage is `/home`, `/schedule` 301s to `/`, and every response carries `X-Robots-Tag: noindex,follow` (no canonical, `og:url`, or sitemap). Never edit mirror files by hand: change this repo, then run `python3 tools/build_mirror.py OUTPUT_DIR` and deploy that output to every mirror. During the Batch 1 rollout leave existing campaign mirrors untouched. Only rebuild and deploy them on separate approval.
+The ~59 `k12*.org` folders on the same hosting account serve a **mirror** of this site: the booking page is the homepage (`/`), the regular homepage is `/home`, `/schedule` 301s to `/`, and every response carries `X-Robots-Tag: noindex,follow` (no canonical, `og:url`, or sitemap). Each mirror names itself after its own domain (k12atrs.org → "K12ATRS", with a generated logo), never PSPH / Public School Pension Help and never the retirement system the letters resemble; `MIRROR_DOMAINS` in the builder lists every folder. Never edit mirror files by hand: change this repo, then run `python3 tools/build_mirror.py OUTPUT_DIR` and deploy that output to every mirror. During the Batch 1 rollout leave existing campaign mirrors untouched. Only rebuild and deploy them on separate approval.
 
 ## CSS Design Tokens
 
